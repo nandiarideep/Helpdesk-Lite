@@ -1,126 +1,507 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Helpdesk Lite
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Helpdesk Lite is a small REST API built with NestJS and TypeScript. It demonstrates the core concepts used to build a structured API: modules, controllers, services, dependency injection, DTO validation, middleware, guards, interceptors, and in-memory data management.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The API manages support tickets and is intended as a learning project. Ticket data is stored only in memory, so all changes are reset whenever the application restarts.
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- List tickets with optional status and priority filters
+- Get a ticket by numeric ID
+- Create a new ticket
+- Update an open ticket
+- Close a ticket using the staff-only endpoint
+- Validate request bodies and query parameters
+- Return all successful responses in a consistent JSON structure
+- Log requests handled by the tickets controller
+- Return standard HTTP errors for missing tickets and invalid operations
 
-## Project setup
+## Topics Covered
 
-```bash
-$ npm install
+- NestJS application modules and feature modules
+- Controllers and route handlers
+- Services and dependency injection
+- Data transfer objects (DTOs)
+- `class-validator` and `class-transformer`
+- Global validation through `ValidationPipe`
+- Typed query parameter and request body validation
+- Route parameters with `ParseIntPipe`
+- Custom middleware
+- Custom route guards
+- Custom response interceptors
+- Global exception filters
+- HTTP exception handling
+- In-memory repository/service patterns
+- TypeScript interfaces and union types
+- Unit and end-to-end testing configuration with Vitest
+
+## Tech Stack
+
+- Node.js
+- TypeScript
+- NestJS 12
+- Express adapter
+- `class-validator`
+- `class-transformer`
+- Vitest
+- Supertest
+- Oxlint
+- Prettier
+
+## Prerequisites
+
+Install:
+
+- Node.js 20 or later
+- npm 10 or later
+
+Confirm the installed versions:
+
+```powershell
+node --version
+npm --version
 ```
 
-## Compile and run the project
+## Getting Started
 
-```bash
-# development
-$ npm run start
+1. Open a terminal in the project directory.
 
-# watch mode
-$ npm run start:dev
+2. Install dependencies:
 
-# production mode
-$ npm run start:prod
+```powershell
+npm install
 ```
 
-## Run tests
+3. Start the development server with watch mode:
 
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+```powershell
+npm run start:dev
 ```
 
-## Deployment
+4. Open the API at:
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+```text
+http://localhost:3000/api/tickets
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+The server listens on port `3000` by default. To use another port, set the `PORT` environment variable:
 
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
-
-```bash
-$ npx @nestjs/observe link
+```powershell
+$env:PORT = "4000"
+npm run start:dev
 ```
 
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+Then access the API at `http://localhost:4000/api/tickets`.
 
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
+## Running the Application
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+```powershell
+# Run once
+npm run start
 
-## Resources
+# Run with file watching
+npm run start:dev
 
-Check out a few resources that may come in handy when working with NestJS:
+# Run with the debugger and file watching
+npm run start:debug
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# Build and run in production mode
+npm run build
+npm run start:prod
+```
 
-## Support
+`start:prod` runs `dist/src/main.js`, so compile the project with `npm run build` before starting it.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Available Commands
 
-## Stay in touch
+```powershell
+# Compile the TypeScript application
+npm run build
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# Format source and test files
+npm run format
 
-## License
+# Start the application
+npm start
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+# Start in watch mode
+npm run start:dev
+```
+
+The project includes Vitest configuration, but package scripts for the test commands are not currently declared. Run configured tests directly:
+
+```powershell
+npx vitest
+npx vitest --config vitest.config.e2e.ts
+```
+
+## API Overview
+
+Every route is prefixed with `/api`.
+
+| Method | Route | Description |
+|---|---|---|
+| `GET` | `/api/tickets` | List tickets, optionally filtered |
+| `GET` | `/api/tickets/:id` | Get one ticket |
+| `POST` | `/api/tickets` | Create a ticket |
+| `PATCH` | `/api/tickets/:id` | Update an open ticket |
+| `PATCH` | `/api/tickets/:id/close` | Close a ticket; requires a staff key |
+
+## Ticket Model
+
+```ts
+interface Ticket {
+  id: number;
+  subject: string;
+  description: string;
+  priority: 'low' | 'medium' | 'high';
+  status: 'open' | 'closed';
+  createdAt: string;
+}
+```
+
+Initial in-memory tickets:
+
+```json
+[
+  {
+    "id": 1,
+    "subject": "Ticket 1",
+    "description": "Description for Ticket 1",
+    "priority": "medium",
+    "status": "open",
+    "createdAt": "2023-01-01T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "subject": "Ticket 2",
+    "description": "Description for Ticket 2",
+    "priority": "high",
+    "status": "open",
+    "createdAt": "2023-01-02T00:00:00Z"
+  },
+  {
+    "id": 3,
+    "subject": "Ticket 3",
+    "description": "Description for Ticket 3",
+    "priority": "low",
+    "status": "closed",
+    "createdAt": "2023-01-03T00:00:00Z"
+  }
+]
+```
+
+## API Usage
+
+### List All Tickets
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:3000/api/tickets"
+```
+
+### Filter Tickets
+
+Filter by status:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:3000/api/tickets?status=open"
+```
+
+Filter by priority:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:3000/api/tickets?priority=high"
+```
+
+Filter by both:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:3000/api/tickets?status=open&priority=high"
+```
+
+Allowed values:
+
+- `status`: `open`, `closed`
+- `priority`: `low`, `medium`, `high`
+
+### Get One Ticket
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:3000/api/tickets/1"
+```
+
+The ID must be an integer. A missing ticket returns `404 Not Found`.
+
+### Create a Ticket
+
+```powershell
+$body = @{
+  subject = "Printer is offline"
+  description = "The printer in the finance office is not responding."
+  priority = "high"
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://localhost:3000/api/tickets" `
+  -ContentType "application/json" `
+  -Body $body
+```
+
+New tickets automatically receive:
+
+- A new numeric ID
+- Status `open`
+- A generated ISO-8601 `createdAt` timestamp
+
+### Update a Ticket
+
+Only open tickets can be updated. Subject and description must be non-empty strings; priority must be `low`, `medium`, or `high`.
+
+```powershell
+$body = @{
+  subject = "Printer connection issue"
+  priority = "medium"
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+  -Method Patch `
+  -Uri "http://localhost:3000/api/tickets/1" `
+  -ContentType "application/json" `
+  -Body $body
+```
+
+An attempt to update a closed ticket returns `400 Bad Request`.
+
+### Close a Ticket
+
+The close endpoint is protected by `StaffGuard`. Pass the staff key in the `x-staff-key` header:
+
+```powershell
+Invoke-RestMethod `
+  -Method Patch `
+  -Uri "http://localhost:3000/api/tickets/1/close" `
+  -Headers @{ "x-staff-key" = "helpdesk-staff-secret" }
+```
+
+The key is hard-coded for demonstration purposes. Missing or incorrect keys return `403 Forbidden`. Closing an already closed ticket returns `400 Bad Request`.
+
+## Response Format
+
+Successful responses are wrapped by `ResponseInterceptor`:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "subject": "Ticket 1",
+    "description": "Description for Ticket 1",
+    "priority": "medium",
+    "status": "open",
+    "createdAt": "2023-01-01T00:00:00Z"
+  }
+}
+```
+
+`GET /api/tickets` returns the ticket array in `data`.
+
+## Validation and Error Handling
+
+Global validation is configured in `src/main.ts`.
+
+- Unknown properties in request bodies return `400 Bad Request` because `forbidNonWhitelisted` is enabled.
+- Request payloads are transformed into DTO instances.
+- Invalid query values are rejected.
+- Invalid route IDs are rejected by `ParseIntPipe`.
+
+Examples of rejected requests include:
+
+- Missing or empty `subject` or `description`
+- Unsupported priority values
+- Unsupported status values
+- Non-numeric ticket IDs
+- Extra fields in a request body
+
+## All Exceptions Filter
+
+`AllExceptionsFilter` is a global exception filter registered in `src/main.ts` with `app.useGlobalFilters(...)`. Its `@Catch()` decorator means it handles every exception that reaches the filter.
+
+The filter provides a centralized and consistent error response:
+
+```json
+{
+  "success": false,
+  "error": {
+    "statusCode": 404,
+    "message": "Ticket with ID 99 not found"
+  }
+}
+```
+
+### How It Works
+
+1. The filter receives the thrown exception and the current HTTP `ArgumentsHost`.
+2. It extracts the Express response object.
+3. It starts with a `500 Internal Server Error` status and an internal-server-error message.
+4. If the exception is a NestJS `HttpException`, it uses the exception's status code.
+5. For a string `HttpException` response, it uses the string as `message`.
+6. For an object response, it uses the response `message` property. It falls back to the exception message when no `message` property is available.
+7. For a non-HTTP exception, it logs the full error server-side but sends the generic message `Internal server error` to the client.
+8. It sends the same `success: false` / `error` envelope for every handled exception.
+
+### HTTP Exception Examples
+
+| Situation | HTTP status | Message source |
+|---|---:|---|
+| Ticket not found | `404` | `NotFoundException` message |
+| Closed ticket cannot be updated | `400` | `BadRequestException` message |
+| Invalid staff key | `403` | `ForbiddenException` message |
+| Invalid DTO or query value | `400` | Validation message or error response |
+
+Unknown or unexpected server errors are logged with NestJS `Logger`, but the response does not expose the underlying exception details:
+
+```json
+{
+  "success": false,
+  "error": {
+    "statusCode": 500,
+    "message": "Internal server error"
+  }
+}
+```
+
+This prevents sensitive stack traces or implementation details from being returned to API consumers.
+
+## Project Structure
+
+```text
+src/
+  app.module.ts                  Root application module
+  main.ts                        Bootstrap, global prefix, validation, interceptor, exception filter
+  common/
+    request-logger.middleware.ts Logs ticket route requests
+    response.interceptor.ts      Wraps successful responses
+    all-exceptions.filter.ts     Converts HTTP and unknown exceptions into JSON errors
+  tickets/
+    ticket.interface.ts          Ticket domain type
+    tickets.controller.ts        Ticket HTTP routes
+    tickets.service.ts           Ticket business logic and in-memory storage
+    tickets.module.ts            Ticket module and middleware registration
+    dto/
+      create-ticket.dto.ts       Create-ticket validation
+      update-ticket.dto.ts       Update-ticket validation
+      filter-tickets-query.dto.ts Status and priority filters
+    guards/
+      staff.guard.ts             Staff header guard
+```
+
+## Architecture
+
+### App Module
+
+`AppModule` is the root module and imports `TicketsModule`.
+
+### Tickets Module
+
+`TicketsModule` registers the tickets controller and service. It also applies `RequestLoggerMiddleware` to all routes handled by `TicketsController`.
+
+### Request Flow
+
+1. NestJS receives an HTTP request.
+2. Request logging middleware prints the method and URL.
+3. The controller resolves route parameters and validates DTO data.
+4. The service performs the requested operation.
+5. The response interceptor wraps successful service results.
+6. NestJS sends the JSON response.
+7. If an exception occurs, `AllExceptionsFilter` catches it and sends the standardized error response instead.
+
+### Middleware
+
+`RequestLoggerMiddleware` logs entries such as:
+
+```text
+GET request to /api/tickets
+PATCH request to /api/tickets/1/close
+```
+
+### Guard
+
+`StaffGuard` protects the close endpoint by checking the `x-staff-key` request header.
+
+### Interceptor
+
+`ResponseInterceptor` adds `success: true` and places successful response data inside `data`.
+
+### Exception Filter
+
+`AllExceptionsFilter` is registered globally, so it applies to controllers, middleware, guards, pipes, services, and interceptors. It distinguishes `HttpException` types from unexpected runtime exceptions:
+
+- HTTP exceptions return their status code and a useful NestJS message.
+- Unknown exceptions return `500` and log the real error without exposing it to the client.
+
+## Data Persistence
+
+This project does not use a database. `TicketsService` stores the ticket array as private in-memory application state.
+
+Important implications:
+
+- Tickets are lost when the server restarts.
+- Updates are not shared across multiple application processes.
+- The next generated ID starts at `4` after restart.
+- Production use requires replacing the in-memory service with persistent storage and a data source.
+
+## Environment Configuration
+
+The application currently uses only the optional `PORT` environment variable:
+
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `PORT` | No | `3000` | HTTP server port |
+
+Set it in PowerShell:
+
+```powershell
+$env:PORT = "4000"
+npm run start:dev
+```
+
+## Tests
+
+Unit test files use `*.spec.ts`. End-to-end test files use `*.e2e-spec.ts`.
+
+```powershell
+# Run unit tests
+npx vitest
+
+# Run in watch mode
+npx vitest --watch
+
+# Run end-to-end tests
+npx vitest --config vitest.config.e2e.ts
+```
+
+No test files are included in the current repository snapshot.
+
+## Code Quality
+
+Lint configuration is available at `.oxlintrc.json`. Run the installed Oxlint package as follows:
+
+```powershell
+npx oxlint src test
+```
+
+Format TypeScript files:
+
+```powershell
+npm run format
+```
+
+## Building for Production
+
+```powershell
+npm run build
+npm run start:prod
+```
+
+Before deploying, replace or secure the hard-coded staff key and replace the in-memory ticket service with a persistent database-backed implementation.
