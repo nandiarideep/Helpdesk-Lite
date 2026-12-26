@@ -31,8 +31,9 @@ export class TicketsController {
 
     // dynamic get service based on id with error handling
     @Get(':id')
-    // parseIntPipe is a built-in pipe in NestJS that automatically transforms and validates the incoming parameter to an integer. It ensures that the 'id' parameter is a valid integer before passing it to the service method. If the transformation fails (e.g., if the parameter is not a number), it will throw a BadRequestException, preventing further processing of the request.
-    findOne(@Param('id', ParseIntPipe) id: number) {
+    findOne(
+        @Param('id', ParseIntPipe) id: number
+    ) {
         return this.ticketsService.findOne(id);
     }
 

@@ -10,6 +10,8 @@ import { RequestLoggerMiddleware } from '../common/request-logger.middleware.js'
 
 export class TicketsModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(RequestLoggerMiddleware).forRoutes(TicketsController);
+    consumer
+      .apply(RequestLoggerMiddleware)
+      .forRoutes(TicketsController);
   }
 }
