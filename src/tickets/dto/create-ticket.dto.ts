@@ -2,10 +2,10 @@ import { IsIn, IsNotEmpty, IsString } from "class-validator";
 
 export class CreateTicketDto {
 
-    // for subject field validation
+    // for createdBy field validation
     @IsString()
     @IsNotEmpty()
-    subject: string;
+    createdBy: string;
 
     // for description field validation
     @IsString()
@@ -15,4 +15,8 @@ export class CreateTicketDto {
     // for priority field validation
     @IsIn(['low', 'medium', 'high'])
     priority: 'low' | 'medium' | 'high';
+
+    // for status field validation
+    @IsIn(['open', 'closed', 'in-progress'])
+    status: 'open' | 'closed' | 'In-Progress';
 }

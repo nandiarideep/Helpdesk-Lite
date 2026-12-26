@@ -32,7 +32,7 @@ export class TicketsController {
     // dynamic get service based on id with error handling
     @Get(':id')
     findOne(
-        @Param('id', ParseIntPipe) id: number
+        @Param('id', ParseIntPipe) id: string
     ) {
         return this.ticketsService.findOne(id);
     }
@@ -48,7 +48,7 @@ export class TicketsController {
     // patch service to update an existing ticket  
     @Patch(':id')
     update(
-        @Param('id', ParseIntPipe) id: number,
+        @Param('id', ParseIntPipe) id: string,
         @Body() updateTicketDto: UpdateTicketDto
     ) {
         return this.ticketsService.update(id, updateTicketDto);
@@ -58,7 +58,7 @@ export class TicketsController {
     @UseGuards(StaffGuard)
     @Patch(':id/close')
     closeTicket(
-        @Param('id', ParseIntPipe) id: number
+        @Param('id', ParseIntPipe) id: string
     ) {
         return this.ticketsService.closeTicket(id);
     }
