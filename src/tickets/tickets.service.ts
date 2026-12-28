@@ -8,7 +8,14 @@ export class TicketsService {
 
     // static collection of tickets for demonstration purposes
     private readonly tickets: Ticket[] = [
-        { id: 'TKT-3', createdBy: 'Alicient Green', description: 'Description for Ticket 1', priority: 'medium', status: 'open', createdOn: '2023-01-01T00:00:00Z' }
+        {
+            id: 'TKT-3',
+            createdBy: 'Alicient Green',
+            description: 'Description for Ticket 1',
+            priority: 'medium',
+            status: 'open',
+            createdOn: '2023-01-01T00:00:00Z'
+        }
     ];
 
     private nextTicketId = 4; // Initialize the next ticket ID
@@ -43,7 +50,7 @@ export class TicketsService {
     // post service to add a new ticket
     create(createTicketDto: CreateTicketDto) {
         const ticket: Ticket = {
-            id: `TKT-${String(this.nextTicketId++).padStart(3, '0')}`,
+            id: `TKT-${String(this.nextTicketId++).padStart(0)}`,
             createdBy: createTicketDto.createdBy,
             description: createTicketDto.description,
             priority: createTicketDto.priority,
