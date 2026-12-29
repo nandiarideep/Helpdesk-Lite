@@ -21,8 +21,7 @@ async function bootstrap() {
   app.enableCors({
     origin: [
       // these are all frontend domains of application to include
-      'http://localhost:3001',
-      'https://helpdesk-lite-beta-test.vercel.app'
+      'http://localhost:3000',
     ],
     credentials: true
   })
@@ -31,6 +30,6 @@ async function bootstrap() {
 
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 5001);
 }
 await bootstrap();
