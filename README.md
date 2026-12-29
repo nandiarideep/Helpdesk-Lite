@@ -81,10 +81,10 @@ npm run start:dev
 4. Open the API at:
 
 ```text
-http://localhost:3000/api/tickets
+http://localhost:5000/api/tickets
 ```
 
-The server listens on port `3000` by default. To use another port, set the `PORT` environment variable:
+The server listens on port `5000` by default. To use another port, set the `PORT` environment variable:
 
 ```powershell
 $env:PORT = "4000"
@@ -196,7 +196,7 @@ Initial in-memory tickets:
 ### List All Tickets
 
 ```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/tickets"
+Invoke-RestMethod -Uri "http://localhost:5000/api/tickets"
 ```
 
 ### Filter Tickets
@@ -204,19 +204,19 @@ Invoke-RestMethod -Uri "http://localhost:3000/api/tickets"
 Filter by status:
 
 ```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/tickets?status=open"
+Invoke-RestMethod -Uri "http://localhost:5000/api/tickets?status=open"
 ```
 
 Filter by priority:
 
 ```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/tickets?priority=high"
+Invoke-RestMethod -Uri "http://localhost:5000/api/tickets?priority=high"
 ```
 
 Filter by both:
 
 ```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/tickets?status=open&priority=high"
+Invoke-RestMethod -Uri "http://localhost:5000/api/tickets?status=open&priority=high"
 ```
 
 Allowed values:
@@ -227,7 +227,7 @@ Allowed values:
 ### Get One Ticket
 
 ```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/tickets/1"
+Invoke-RestMethod -Uri "http://localhost:5000/api/tickets/1"
 ```
 
 The ID must be an integer. A missing ticket returns `404 Not Found`.
@@ -243,7 +243,7 @@ $body = @{
 
 Invoke-RestMethod `
   -Method Post `
-  -Uri "http://localhost:3000/api/tickets" `
+  -Uri "http://localhost:5000/api/tickets" `
   -ContentType "application/json" `
   -Body $body
 ```
@@ -266,7 +266,7 @@ $body = @{
 
 Invoke-RestMethod `
   -Method Patch `
-  -Uri "http://localhost:3000/api/tickets/1" `
+  -Uri "http://localhost:5000/api/tickets/1" `
   -ContentType "application/json" `
   -Body $body
 ```
@@ -280,7 +280,7 @@ The close endpoint is protected by `StaffGuard`. Pass the staff key in the `x-st
 ```powershell
 Invoke-RestMethod `
   -Method Patch `
-  -Uri "http://localhost:3000/api/tickets/1/close" `
+  -Uri "http://localhost:5000/api/tickets/1/close" `
   -Headers @{ "x-staff-key" = "helpdesk-staff-secret" }
 ```
 
@@ -457,7 +457,7 @@ The application currently uses only the optional `PORT` environment variable:
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
-| `PORT` | No | `3000` | HTTP server port |
+| `PORT` | No | `5000` | HTTP server port |
 
 Set it in PowerShell:
 
