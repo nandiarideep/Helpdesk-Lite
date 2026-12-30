@@ -4,8 +4,8 @@ export class FilterTicketsQueryDto {
 
     // for status filtering
     @IsOptional()
-    @IsIn(['open', 'closed', 'in-progress'])
-    status?: 'open' | 'closed' | 'in-progress';
+    @IsIn(['open', 'closed', 'in_progress'])
+    status?: 'open' | 'closed' | 'in_progress';
 
     // for priority filtering
     @IsOptional()

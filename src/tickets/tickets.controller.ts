@@ -1,4 +1,4 @@
-import { Controller, Get, Param, ParseIntPipe, Query, Post, Body, Patch, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Query, Post, Body, Patch, UseGuards } from '@nestjs/common';
 import { TicketsService } from './tickets.service.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { FilterTicketsQueryDto } from './dto/filter-tickets-query.dto.js';
@@ -58,7 +58,7 @@ export class TicketsController {
     @UseGuards(StaffGuard)
     @Patch(':id/close')
     closeTicket(
-        @Param('id', ParseIntPipe) id: string
+        @Param('id') id: string
     ) {
         return this.ticketsService.closeTicket(id);
     }

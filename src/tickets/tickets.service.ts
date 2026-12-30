@@ -1,46 +1,33 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { Ticket } from './ticket.interface.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { UpdateTicketDto } from './dto/update-ticket.dto.js';
+import { TicketEntity } from './entities/ticket.entity.js';
+
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { randomUUID } from 'crypto';
 
 @Injectable()
 export class TicketsService {
 
-    // static collection of tickets for demonstration purposes
-    private readonly tickets: Ticket[] = [
-        {
-            id: 'TKT-3',
-            createdBy: 'Alicient Green',
-            description: 'Description for Ticket 1',
-            priority: 'medium',
-            status: 'open',
-            createdOn: '2023-01-01T00:00:00Z'
-        }
-    ];
-
-    private nextTicketId = 4; // Initialize the next ticket ID
-
-    // normal get service
-    // findAll() {
-    //     return this.tickets;
-    // }
+    constructor(
+        @InjectRepository(TicketEntity)
+        private readonly ticketRepository: Repository<TicketEntity>
+    ) { }
 
     // with filtering based on status and priority get service
-    findAll(status?: Ticket['status'], priority?: Ticket['priority']) {
-        return this.tickets.filter(ticket => {
-            if (status && ticket.status !== status) {
-                return false;
-            }
-            if (priority && ticket.priority !== priority) {
-                return false;
-            }
-            return true;
+    findAll(status?: TicketEntity['status'], priority?: TicketEntity['priority']) {
+        return this.ticketRepository.find({
+            where: {
+                ...(status && { status }),
+                ...(priority && { priority })
+            },
         });
     }
 
     // dynamic get service based on id with error handling
-    findOne(id: string) {
-        const ticket = this.tickets.find(ticket => ticket.id === id)
+    async findOne(id: string): Promise<TicketEntity> {
+        const ticket = await this.ticketRepository.findOneBy({ id });
         if (!ticket) {
             throw new NotFoundException(`Ticket with ID ${id} not found`);
         }
@@ -48,41 +35,43 @@ export class TicketsService {
     }
 
     // post service to add a new ticket
-    create(createTicketDto: CreateTicketDto) {
-        const ticket: Ticket = {
-            id: `TKT-${String(this.nextTicketId++).padStart(0)}`,
+    async create(createTicketDto: CreateTicketDto) {
+
+        const ticket = this.ticketRepository.create({
+            id: `TKT-${randomUUID()}`,
             createdBy: createTicketDto.createdBy,
             description: createTicketDto.description,
             priority: createTicketDto.priority,
             status: 'open',
-            createdOn: new Date().toISOString(),
-        }
-        this.tickets.push(ticket);
-        return ticket;
+        });
+
+        return await this.ticketRepository.save(ticket);
     }
 
     // patch service to update an existing ticket
-    update(id: string, updateTicketDto: UpdateTicketDto) {
-        const ticket = this.findOne(id); // This will throw NotFoundException if ticket doesn't exist
+    async update(id: string, updateTicketDto: UpdateTicketDto) {
+        const ticket = await this.findOne(id);
 
-        // This is a check to ensure that closed tickets cannot be updated. If the ticket's status is 'closed', a BadRequestException is thrown, preventing any updates to that ticket. This enforces the business rule that closed tickets are immutable and cannot be modified after they have been closed.
         if (ticket.status === 'closed') {
             throw new BadRequestException(`Cannot update a closed ticket with ID ${id}`);
         }
 
-        Object.assign(ticket, updateTicketDto); // Update the ticket with the provided fields
-        return ticket;
+        Object.assign(ticket, updateTicketDto);
+        return await this.ticketRepository.save(ticket);
     }
 
-    // This is a method to close a ticket by its ID. It first retrieves the ticket using the findOne method, which will throw a NotFoundException if the ticket does not exist. If the ticket is found, its status is updated to 'closed', and the updated ticket is returned. This method allows for changing the status of a ticket to indicate that it has been resolved or completed.
-    closeTicket(id: string) {
-        const ticket = this.findOne(id); // This will throw NotFoundException if ticket doesn't exist
+    // patch close a ticket with specific header send
+    async closeTicket(id: string) {
+        const ticket = await this.findOne(id);
 
         if (ticket.status === 'closed') {
-            throw new BadRequestException(`Ticket with ID ${id} is already closed`);
+            throw new BadRequestException(
+                `Ticket with ID ${id} is already closed`,
+            );
         }
 
         ticket.status = 'closed';
-        return ticket;
+
+        return await this.ticketRepository.save(ticket);
     }
 }

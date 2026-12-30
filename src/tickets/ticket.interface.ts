@@ -2,7 +2,7 @@ export interface Ticket {
     id: string;
     description: string;
     priority: 'low' | 'medium' | 'high';
-    status: 'open' | 'closed' | 'in-progress';
+    status: 'open' | 'closed' | 'in_progress';
     createdBy: string;
     createdOn: string;
     // updatedOn: string;
