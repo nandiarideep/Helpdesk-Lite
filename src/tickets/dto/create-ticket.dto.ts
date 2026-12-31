@@ -1,4 +1,5 @@
 import { IsIn, IsNotEmpty, IsString } from "class-validator";
+import { TicketPriority } from "../enums/ticket.enum.js";
 
 export class CreateTicketDto {
 
@@ -13,6 +14,6 @@ export class CreateTicketDto {
     description: string;
 
     // for priority field validation
-    @IsIn(['low', 'medium', 'high'])
-    priority: 'low' | 'medium' | 'high';
+    @IsIn(Object.values(TicketPriority))
+    priority: TicketPriority;
 }

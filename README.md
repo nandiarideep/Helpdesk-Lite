@@ -59,6 +59,16 @@ npm run start:dev
 
 The API is available at `http://localhost:5001/api`.
 
+## Features
+
+- PostgreSQL-backed ticket storage through TypeORM.
+- Ticket filtering by status and priority.
+- Closed-ticket update protection.
+- Controlled ticket status transitions.
+- Global request validation, CORS configuration, response formatting, and exception handling.
+- Request logging middleware and staff-key protection for closing tickets.
+- Global rate limiting: 10 requests per 60-second window.
+
 ## API
 
 | Method | Route | Description |
@@ -69,8 +79,16 @@ The API is available at `http://localhost:5001/api`.
 | `PATCH` | `/api/tickets/:id` | Update a ticket unless it is closed |
 | `PATCH` | `/api/tickets/:id/close` | Close a ticket; requires `x-staff-key` |
 
-Valid statuses: `open`, `in_progress`, `closed`.  
+Valid API filter statuses: `open`, `in_progress`, `closed`.  
 Valid priorities: `low`, `medium`, `high`.
+
+The service uses four ticket statuses: `open`, `in_progress`, `resolved`, and `closed`.
+Status changes follow these transition rules:
+
+- `open` can change to `in_progress` or `closed`
+- `in_progress` can change to `resolved` or back to `open`
+- `resolved` can change to `closed` or back to `in_progress`
+- `closed` cannot transition to another status
 
 Create a ticket with:
 
@@ -94,5 +112,15 @@ with secure configuration before deploying.
 ```powershell
 npm run start:dev  # Start with watch mode
 npm run build      # Compile the application
+npm test           # Run the Vitest test suite
 npm run start:prod # Run the compiled application
+```
+
+## Testing
+
+The project uses Vitest and Nest's testing module for service unit tests.
+Run a focused ticket service test with:
+
+```powershell
+npx vitest run src/tickets/tickets.service.spec.ts
 ```

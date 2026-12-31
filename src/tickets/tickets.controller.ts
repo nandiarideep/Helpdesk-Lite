@@ -9,21 +9,7 @@ import { StaffGuard } from './guards/staff.guard.js';
 export class TicketsController {
     constructor(private readonly ticketsService: TicketsService) { }
 
-    // normal get service
-    // @Get()
-    // findAll() {
-    //     return this.ticketsService.findAll();
-    // }
-
-    // dynamic get service based on status and priority with query parameters, primitive individual approach
-    // @Get()
-    // findAll(
-    //     @Query('status') status?: Ticket['status'],
-    //     @Query('priority') priority?: Ticket['priority'],
-    // ) {
-    //     return this.ticketsService.findAll(status, priority);
-    // }
-
+    // get service to get all tickets
     @Get()
     findAll(@Query() filters: FilterTicketsQueryDto) {
         return this.ticketsService.findAll(filters.status, filters.priority);
