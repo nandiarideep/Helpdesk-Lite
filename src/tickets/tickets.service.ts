@@ -7,7 +7,12 @@ import { TicketStatus } from './enums/ticket.enum.js';
 
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { randomUUID } from 'crypto';
+import { randomBytes } from 'crypto';
+
+// id generator function
+const generateTicketId = () => {
+    return `TKT-${randomBytes(3).toString('hex').toUpperCase()}`;
+};
 
 @Injectable()
 export class TicketsService {
@@ -55,7 +60,7 @@ export class TicketsService {
     async create(createTicketDto: CreateTicketDto) {
 
         const ticket = this.ticketRepository.create({
-            id: `TKT-${randomUUID()}`,
+            id: generateTicketId(),
             createdBy: createTicketDto.createdBy,
             description: createTicketDto.description,
             priority: createTicketDto.priority,
